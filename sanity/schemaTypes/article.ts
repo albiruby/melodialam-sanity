@@ -43,6 +43,15 @@ export const article = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "author",
+      title: "Penulis",
+      description:
+        "Nama yang tampil di byline dan JSON-LD. Untuk tulisan tim, tulis nama desk redaksi (mis. Redaksi Melodi Alam).",
+      type: "string",
+      initialValue: "Redaksi Melodi Alam",
+      validation: (rule) => rule.required().max(80),
+    }),
+    defineField({
       name: "mediaType",
       title: "Sumber",
       type: "string",
