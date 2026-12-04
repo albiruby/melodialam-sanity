@@ -11,10 +11,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@sanity/vision": "^6.19.0",
+    "@sanity/vision": "^6.27.0",
     "react": "^19.2.2",
     "react-dom": "^19.2.2",
-    "sanity": "^6.19.0",
+    "sanity": "^6.27.0",
     "styled-components": "^6.6.0"
   },
   "devDependencies": {
