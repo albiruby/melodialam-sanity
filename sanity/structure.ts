@@ -8,28 +8,46 @@ import type { StructureBuilder } from "sanity/structure";
  * one. Everything else is the default document-type list.
  */
 
-/** Document types that must never show as a creatable list. */
-const SINGLETONS = ["siteSettings", "videosPage", "terkiniPage"];
+/** Singletons: one fixed document each, opened directly. */
+const SINGLETONS = ["terkiniPage", "videosPage", "siteSettings"];
 
-export const contentStructure = (S: StructureBuilder) =>
-  S.list()
+/** The sidebar follows the website's menu; `null` draws a divider. */
+const ORDER = [
+  "terkiniPage",
+  null,
+  "article",
+  null,
+  "video",
+  "playlist",
+  "videosPage",
+  null,
+  "interview",
+  null,
+  "pillarPost",
+  null,
+  "siteSettings",
+];
+
+export const contentStructure = (S: StructureBuilder) => {
+  const all = S.documentTypeListItems();
+
+  const items = ORDER.map((name) => {
+    if (!name) return S.divider();
+    const listed = all.find((item) => item.getId() === name)!;
+    if (!SINGLETONS.includes(name)) return listed;
+    return S.listItem()
+      .title(listed.getTitle()!)
+      .id(name)
+      .child(S.document().schemaType(name).documentId(name));
+  });
+
+  // A type added to the schema but not listed above must still be reachable.
+  const rest = all.filter((item) => !ORDER.includes(item.getId()!));
+
+  return S.list()
     .title("Konten")
-    .items([
-      S.listItem()
-        .title("Pengaturan Situs")
-        .id("siteSettings")
-        .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
-      S.listItem()
-        .title("Halaman Terkini")
-        .id("terkiniPage")
-        .child(S.document().schemaType("terkiniPage").documentId("terkiniPage")),
-      S.listItem()
-        .title("Halaman Videos")
-        .id("videosPage")
-        .child(S.document().schemaType("videosPage").documentId("videosPage")),
-      S.divider(),
-      ...S.documentTypeListItems().filter((item) => !SINGLETONS.includes(item.getId() ?? "")),
-    ]);
+    .items([...items, ...rest]);
+};
 
 export const submissionsStructure = (S: StructureBuilder) =>
   S.list().title("Submit Karya").items(S.documentTypeListItems());

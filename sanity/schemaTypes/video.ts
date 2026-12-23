@@ -17,9 +17,9 @@ import { defineField, defineType } from "sanity";
  */
 export const video = defineType({
   name: "video",
-  title: "Videos",
+  title: "Tonton: Video",
   description:
-    "Katalog video YouTube. Tampil di halaman Videos dan teaser beranda.",
+    "Video YouTube. Sesi Melodi Samsara tampil di halaman Tonton (/videos), beranda, dan Terkini.",
   type: "document",
   fields: [
     defineField({
@@ -39,6 +39,7 @@ export const video = defineType({
     }),
     defineField({
       name: "title",
+      description: "Format sesi: Nama Artis - Lagu 1, Lagu 2 Live At Melodi Samsara. Nama artis dan daftar lagu di web dibaca dari sini.",
       title: "Judul",
       type: "string",
       validation: (rule) => rule.required().max(200),
@@ -47,7 +48,7 @@ export const video = defineType({
       name: "publishedAt",
       title: "Tanggal terbit",
       type: "datetime",
-      description: "Umur video di situs dihitung dari sini, bukan disimpan sebagai teks.",
+      description: "Menentukan urutan sesi. Halaman Tonton menampilkan 13 sesi terbaru.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -59,6 +60,7 @@ export const video = defineType({
     }),
     defineField({
       name: "views",
+      hidden: true,
       title: "Jumlah tayangan",
       type: "number",
       description: "Angka mentah, mis. 1800. Diperbarui manual.",
@@ -91,7 +93,6 @@ export const video = defineType({
   ],
   orderings: [
     { title: "Terbaru", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] },
-    { title: "Paling ditonton", name: "viewsDesc", by: [{ field: "views", direction: "desc" }] },
   ],
   preview: {
     select: { title: "title", subtitle: "venue", date: "publishedAt", views: "views" },

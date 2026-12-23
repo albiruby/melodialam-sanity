@@ -20,7 +20,7 @@ export const siteSettings = defineType({
   name: "siteSettings",
   title: "Pengaturan Situs",
   description:
-    "Identitas situs, panel kartu, dan kontak. Dipakai di footer dan halaman kontak.",
+    "Nama situs dan email kontak. Dipakai di footer dan halaman kontak.",
   type: "document",
   fieldsets: [
     { name: "brand", title: "Identitas", options: { collapsible: false } },
@@ -37,6 +37,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "cardCurtain",
+      hidden: true,
       title: "Panel hijau kartu (hover)",
       type: "object",
       description: "Label pada panel hijau yang muncul saat kursor di atas kartu artikel.",

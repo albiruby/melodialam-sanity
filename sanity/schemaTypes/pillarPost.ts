@@ -4,14 +4,14 @@ import { defineField, defineType } from "sanity";
  * Instagram feed posts, grouped by content pillar.
  *
  * The team curates a pool per pillar in the Studio. `/discover` renders the
- * groups; the homepage Discover section takes the first five photo posts in
+ * groups; the homepage Discover section takes the first eight photo posts in
  * `order`. Leave `order` empty and the pool falls back to newest-first.
  */
 export const pillarPost = defineType({
   name: "pillarPost",
-  title: "Konten Pillar",
+  title: "Discover (Post Instagram)",
   description:
-    "Post Instagram terkurasi per pillar. Tampil di halaman Discover (/discover); lima post foto pertama juga tampil di Discover beranda.",
+    "Post Instagram per pillar. Tampil di halaman Discover (/discover); delapan post foto pertama juga tampil di beranda.",
   type: "document",
   fields: [
     defineField({
@@ -35,14 +35,14 @@ export const pillarPost = defineType({
       name: "title",
       title: "Judul / kutipan caption",
       type: "string",
-      description: "Satu baris pembuka caption. Muncul di kartu.",
+      description: "Satu baris pembuka caption. Dipakai untuk pencarian, teks pengganti gambar, dan judul reel.",
       validation: (rule) => rule.required().max(140),
     }),
     defineField({
       name: "mediaType",
       title: "Jenis media",
       type: "string",
-      description: "Discover beranda hanya memakai feed foto; reel tetap tampil di /discover.",
+      description: "Beranda hanya memakai feed foto; reel tetap tampil di Discover.",
       options: {
         list: [
           { title: "Feed foto", value: "foto" },
@@ -58,6 +58,7 @@ export const pillarPost = defineType({
     }),
     defineField({
       name: "likes",
+      hidden: true,
       title: "Likes",
       type: "number",
       description: "Perkiraan dari tampilan Instagram; boleh dikosongkan.",
@@ -78,8 +79,7 @@ export const pillarPost = defineType({
       name: "order",
       title: "Urutan Discover",
       type: "number",
-      description:
-        "Beranda mengambil tiga post foto pertama sesuai urutan ini. Kosongkan untuk urut tanggal terbaru.",
+      description: "Kecil ke besar. Kosongkan untuk urut tanggal terbaru.",
     }),
   ],
   orderings: [

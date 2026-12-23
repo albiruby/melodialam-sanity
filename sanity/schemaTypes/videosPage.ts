@@ -11,17 +11,18 @@ import { defineField, defineType } from "sanity";
  */
 export const videosPage = defineType({
   name: "videosPage",
-  title: "Halaman Melodi Samsara",
+  title: "Tonton: Judul Halaman",
   description:
-    "Judul, catatan kecil, dan label tautan pada bagian-bagian halaman Melodi Samsara.",
+    "Judul dan catatan pada halaman Tonton (/videos).",
   type: "document",
   fieldsets: [
-    { name: "samsara", title: "Bagian Melodi Samsara", options: { collapsible: false } },
-    { name: "playlists", title: "Bagian Playlists", options: { collapsible: false } },
+    { name: "samsara", title: "Bagian sesi", options: { collapsible: false } },
+    { name: "playlists", title: "Bagian playlist", options: { collapsible: false } },
   ],
   fields: [
     defineField({
       name: "samsaraTitle",
+      description: "Judul besar di atas halaman Tonton.",
       title: "Judul",
       type: "string",
       fieldset: "samsara",
@@ -33,12 +34,12 @@ export const videosPage = defineType({
       title: "Catatan kecil",
       type: "string",
       fieldset: "samsara",
-      description:
-        'Muncul kecil di samping judul. Kosong = dihitung otomatis, mis. "101 sesi panggung".',
+      description: "Kalimat tambahan setelah pengantar di bawah judul. Boleh kosong.",
       validation: (rule) => rule.max(60),
     }),
     defineField({
       name: "samsaraLinkLabel",
+      hidden: true,
       title: "Label tautan kanan",
       type: "string",
       fieldset: "samsara",
@@ -49,6 +50,7 @@ export const videosPage = defineType({
 
     defineField({
       name: "playlistsTitle",
+      description: "Judul di atas daftar playlist.",
       title: "Judul",
       type: "string",
       fieldset: "playlists",
@@ -60,12 +62,11 @@ export const videosPage = defineType({
       title: "Catatan kecil",
       type: "string",
       fieldset: "playlists",
-      description:
-        'Kosong = dihitung otomatis, mis. "5 playlist publik • melodialam".',
+      description: "Kalimat kecil di bawah judul. Boleh kosong.",
       validation: (rule) => rule.max(60),
     }),
   ],
   preview: {
-    prepare: () => ({ title: "Halaman Videos" }),
+    prepare: () => ({ title: "Tonton: Judul Halaman" }),
   },
 });

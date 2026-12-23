@@ -10,7 +10,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
  */
 export const terkiniPage = defineType({
   name: "terkiniPage",
-  title: "Halaman Terkini",
+  title: "Terkini: Pilihan Redaksi",
   description: "Pilihan redaksi untuk halaman Terkini.",
   type: "document",
   fields: [
@@ -55,6 +55,6 @@ export const terkiniPage = defineType({
     }),
   ],
   preview: {
-    prepare: () => ({ title: "Halaman Terkini" }),
+    prepare: () => ({ title: "Terkini: Pilihan Redaksi" }),
   },
 });

@@ -9,8 +9,8 @@ import { defineField, defineType } from "sanity";
  */
 export const playlist = defineType({
   name: "playlist",
-  title: "Playlists",
-  description: "Playlist YouTube. Tampil di bagian Playlists pada halaman Videos.",
+  title: "Tonton: Playlist",
+  description: "Playlist YouTube. Tampil di bagian bawah halaman Tonton.",
   type: "document",
   fields: [
     defineField({
@@ -28,6 +28,7 @@ export const playlist = defineType({
     }),
     defineField({
       name: "count",
+      description: "Boleh kosong. Kalau kosong, angkanya tidak ditampilkan.",
       title: "Jumlah video",
       type: "number",
       validation: (rule) => rule.min(0),

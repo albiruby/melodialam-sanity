@@ -2,14 +2,14 @@ import { defineField, defineType } from "sanity";
 import { ARTICLE_CATEGORY_VALUES, CATEGORY_LABELS } from "../../lib/taxonomy";
 
 /**
- * An editorial article — the "Stories" page on the site. Lives in the public
+ * An editorial article — the "Baca" page on the site. Lives in the public
  * `production` dataset, so reads need no token and can be served through the CDN.
  */
 export const article = defineType({
   name: "article",
-  title: "Stories",
+  title: "Baca (Cerita)",
   description:
-    "Esai, liputan panggung, dan catatan redaksi. Tampil di Top News beranda dan halaman Stories (/stories).",
+    "Esai, liputan panggung, dan catatan redaksi. Tampil di halaman Baca (/stories), beranda, dan Terkini.",
   type: "document",
   fields: [
     defineField({
@@ -55,8 +55,7 @@ export const article = defineType({
       name: "mediaType",
       title: "Sumber",
       type: "string",
-      description:
-        "Post feed foto atau reel. Top News di beranda hanya menampilkan artikel dari feed foto, jadi artikel dari reel sebaiknya ditandai Reel sampai ada padanan foto posnya.",
+      description: "Post feed foto atau reel. Artikel foto didahulukan sebagai judul utama; artikel reel tampil dengan sampul utuh di bagian Cerita dari reel.",
       options: {
         list: [
           { title: "Foto — post feed", value: "foto" },
@@ -70,13 +69,14 @@ export const article = defineType({
     defineField({
       name: "excerpt",
       title: "Ringkasan",
-      description: "Dipakai di kartu, meta description, dan JSON-LD.",
+      description: "Muncul di bawah judul, di hasil pencarian Google, dan saat tautan dibagikan.",
       type: "text",
       rows: 3,
       validation: (rule) => rule.max(300),
     }),
     defineField({
       name: "note",
+      hidden: true,
       title: "Catatan panel hover",
       description:
         "Teks di panel hijau saat kartu artikel di-hover (beranda & Stories). Kosongkan untuk memakai Ringkasan.",

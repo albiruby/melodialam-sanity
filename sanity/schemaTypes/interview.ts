@@ -13,9 +13,9 @@ import { defineField, defineType } from "sanity";
  */
 export const interview = defineType({
   name: "interview",
-  title: "Bicara Melodi",
+  title: "Simak (Bicara Melodi)",
   description:
-    "Episode pilihan untuk halaman Bicara Melodi dan teaser beranda. Thumbnail diambil dari YouTube ID.",
+    "Episode untuk halaman Simak (/bicara-melodi), beranda, dan Terkini. Foto diambil dari thumbnail YouTube.",
   type: "document",
   fields: [
     defineField({
@@ -49,7 +49,7 @@ export const interview = defineType({
       name: "caption",
       title: "Keterangan kecil",
       type: "string",
-      description: 'Muncul dalam tanda kurung, mis. "bicara melodi ep.30".',
+      description: 'Nomor episode dibaca dari sini, mis. "bicara melodi ep.37".',
     }),
     defineField({
       name: "publishedAt",
@@ -62,7 +62,7 @@ export const interview = defineType({
       name: "order",
       title: "Urutan tampil",
       type: "number",
-      description: "Kecil ke besar. Kosongkan untuk mengurutkan dari yang terbaru.",
+      description: "Kecil ke besar, terbaru di 1. Artis teratas yang juga punya cerita dan sesi jadi sampul beranda.",
     }),
   ],
   orderings: [
