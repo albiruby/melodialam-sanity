@@ -5,6 +5,7 @@ import { interview } from "./interview";
 import { pillarPost } from "./pillarPost";
 import { playlist } from "./playlist";
 import { siteSettings } from "./siteSettings";
+import { terkiniPage } from "./terkiniPage";
 import { video } from "./video";
 import { videosPage } from "./videosPage";
 
@@ -30,6 +31,7 @@ export const contentSchemaTypes = [
   pillarPost,
   siteSettings,
   videosPage,
+  terkiniPage,
 ];
 
 export const submissionSchemaTypes = [demoSubmission, demoContact];

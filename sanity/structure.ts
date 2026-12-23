@@ -9,7 +9,7 @@ import type { StructureBuilder } from "sanity/structure";
  */
 
 /** Document types that must never show as a creatable list. */
-const SINGLETONS = ["siteSettings", "videosPage"];
+const SINGLETONS = ["siteSettings", "videosPage", "terkiniPage"];
 
 export const contentStructure = (S: StructureBuilder) =>
   S.list()
@@ -19,6 +19,10 @@ export const contentStructure = (S: StructureBuilder) =>
         .title("Pengaturan Situs")
         .id("siteSettings")
         .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+      S.listItem()
+        .title("Halaman Terkini")
+        .id("terkiniPage")
+        .child(S.document().schemaType("terkiniPage").documentId("terkiniPage")),
       S.listItem()
         .title("Halaman Videos")
         .id("videosPage")

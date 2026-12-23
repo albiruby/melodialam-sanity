@@ -52,6 +52,13 @@ export const interview = defineType({
       description: 'Muncul dalam tanda kurung, mis. "bicara melodi ep.30".',
     }),
     defineField({
+      name: "publishedAt",
+      title: "Tanggal tayang",
+      type: "date",
+      description:
+        "Tanggal episode terbit di YouTube. Dipakai daftar terbaru di halaman Terkini.",
+    }),
+    defineField({
       name: "order",
       title: "Urutan tampil",
       type: "number",
