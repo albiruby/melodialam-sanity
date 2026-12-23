@@ -57,13 +57,6 @@ export const pillarPost = defineType({
       type: "date",
     }),
     defineField({
-      name: "likes",
-      hidden: true,
-      title: "Likes",
-      type: "number",
-      description: "Perkiraan dari tampilan Instagram; boleh dikosongkan.",
-    }),
-    defineField({
       name: "igUrl",
       title: "Link Instagram",
       type: "url",

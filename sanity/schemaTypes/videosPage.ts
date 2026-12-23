@@ -37,16 +37,6 @@ export const videosPage = defineType({
       description: "Kalimat tambahan setelah pengantar di bawah judul. Boleh kosong.",
       validation: (rule) => rule.max(60),
     }),
-    defineField({
-      name: "samsaraLinkLabel",
-      hidden: true,
-      title: "Label tautan kanan",
-      type: "string",
-      fieldset: "samsara",
-      description: 'Kosong = "YouTube Channel". Tanda ↗ ditambahkan situs.',
-      initialValue: "YouTube Channel",
-      validation: (rule) => rule.max(60),
-    }),
 
     defineField({
       name: "playlistsTitle",

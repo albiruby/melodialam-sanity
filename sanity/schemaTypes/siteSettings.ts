@@ -35,32 +35,6 @@ export const siteSettings = defineType({
       description: "Muncul di copyright footer.",
       validation: (rule) => rule.required().max(60),
     }),
-    defineField({
-      name: "cardCurtain",
-      hidden: true,
-      title: "Panel hijau kartu (hover)",
-      type: "object",
-      description: "Label pada panel hijau yang muncul saat kursor di atas kartu artikel.",
-      options: { collapsible: true, collapsed: true },
-      fields: [
-        defineField({
-          name: "articleLabel",
-          title: "Label kanan atas (kartu Stories)",
-          type: "string",
-          description: 'Kosong = "READ STORY".',
-          initialValue: "READ STORY",
-          validation: (rule) => rule.max(24),
-        }),
-        defineField({
-          name: "articleCta",
-          title: "Tombol bawah (kartu Stories)",
-          type: "string",
-          description: 'Kosong = "Buka Catatan Redaksi".',
-          initialValue: "Buka Catatan Redaksi",
-          validation: (rule) => rule.max(40),
-        }),
-      ],
-    }),
 
     defineField({
       name: "contactEmail",

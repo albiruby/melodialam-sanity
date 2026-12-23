@@ -60,9 +60,9 @@ persis di mana sebuah dokumen muncul. Urutan sidebar mengikuti urutan navigasi s
 |---|---|---|---|
 | `article` | Stories | Konten | `title`, `slug`, `category`, `date`, `excerpt`, `image`, `body` (Portable Text) |
 | `interview` | Bicara Melodi | Konten | `artist`, `headline`, `youtubeId`, `caption`, `order` |
-| `video` | Videos | Konten | `youtubeId`, `title`, `publishedAt`, `durationSeconds`, `views`, `venue`, `featuring` |
+| `video` | Videos | Konten | `youtubeId`, `title`, `publishedAt`, `durationSeconds`, `venue`, `featuring` |
 | `playlist` | Playlists | Konten | `title`, `playlistId`, `count`, `order` |
-| `siteSettings` | Pengaturan Situs | Konten | `name`, `cardCurtain`, `contactEmail`, `partnerEmail` — singleton |
+| `siteSettings` | Pengaturan Situs | Konten | `name`, `contactEmail`, `partnerEmail` — singleton |
 | `demoSubmission` | Kiriman Demo | Submit Karya | `artist`, `city`, `title`, `genre`, `program`, `link`, `story`, `status`, `submittedAt` |
 | `demoContact` | Kontak Demo | Submit Karya | `submission` (reference), `contact` |
 

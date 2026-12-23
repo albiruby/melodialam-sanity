@@ -59,14 +59,6 @@ export const video = defineType({
       validation: (rule) => rule.min(1),
     }),
     defineField({
-      name: "views",
-      hidden: true,
-      title: "Jumlah tayangan",
-      type: "number",
-      description: "Angka mentah, mis. 1800. Diperbarui manual.",
-      validation: (rule) => rule.min(0),
-    }),
-    defineField({
       name: "venue",
       title: "Program",
       type: "string",
@@ -95,13 +87,12 @@ export const video = defineType({
     { title: "Terbaru", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] },
   ],
   preview: {
-    select: { title: "title", subtitle: "venue", date: "publishedAt", views: "views" },
-    prepare: ({ title, subtitle, date, views }) => ({
+    select: { title: "title", subtitle: "venue", date: "publishedAt" },
+    prepare: ({ title, subtitle, date }) => ({
       title: title ?? "(tanpa judul)",
       subtitle: [
         subtitle,
         date ? new Date(date).toISOString().slice(0, 10) : null,
-        typeof views === "number" ? `${views.toLocaleString("id-ID")} tayangan` : null,
       ]
         .filter(Boolean)
         .join(" • "),
